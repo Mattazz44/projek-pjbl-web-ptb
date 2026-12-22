@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel &amp; Kegiatan - Program Studi Pemuliaan Tanaman dan Teknologi Benih</title>
+  <link rel="icon" href="assets logo/logo favicon.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2a6a43',
+            secondary: '#eaf3ed',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="antialiased font-poppins bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+  <!-- Navigasi Desktop -->
+  <header class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 w-full z-50 shadow-sm">
+    <nav class="max-w-7xl mx-auto py-4 px-6 flex justify-between items-center text-gray-700">
+      <a href="landingpage.html"><img src="assets logo/logo.png" class="h-12" alt="Logo PTB" /></a>
+      <ul class="hidden md:flex gap-8 font-semibold">
+        <li><a href="landingpage.html" class="hover:text-purple-600 transition">Beranda</a></li>
+        <li><a href="sejarahprodi.html" class="hover:text-purple-600 transition">Profil</a></li>
+        <li><a href="artikel.html" class="text-green-700 font-bold hover:text-purple-600 transition">Kegiatan</a></li>
+        <li><a href="alur pendaftaran.html" class="hover:text-purple-600 transition">Pendaftaran</a></li>
+        <li><a href="kontak.html" class="hover:text-purple-600 transition">Kontak</a></li>
+      </ul>
+      <button id="menu-btn" class="md:hidden text-gray-700 text-3xl z-50" aria-label="Menu">
+        ☰
+      </button>
+    </nav>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div id="mobileMenu"
+    class="fixed top-0 right-0 h-full w-64 bg-white text-gray-700 p-8 transform translate-x-full transition-transform duration-300 ease-in-out z-40 shadow-lg">
+    <ul class="flex flex-col gap-6 pt-20 text-lg font-medium">
+      <li><a href="landingpage.html" class="hover:text-purple-600 block">Beranda</a></li>
+      <li><a href="sejarahprodi.html" class="hover:text-purple-600 block">Profil</a></li>
+      <li><a href="artikel.html" class="text-green-700 font-bold hover:text-purple-600 block">Kegiatan</a></li>
+      <li><a href="alur pendaftaran.html" class="hover:text-purple-600 block">Pendaftaran</a></li>
+      <li><a href="kontak.html" class="hover:text-purple-600 block">Kontak</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="relative pt-[80px]">
+    <div class="relative bg-primary text-white flex flex-col items-center justify-center bg-center bg-no-repeat bg-cover px-6 py-24 sm:py-28 md:py-28"
+      style="background-image: url('Union.png');">
+      <div class="relative z-10 text-center max-w-2xl">
+        <p class="uppercase tracking-widest text-xs sm:text-sm font-semibold text-green-200 mb-2">
+          Publikasi &amp; Edukasi
+        </p>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          Artikel &amp; Kegiatan
+        </h1>
+        <p class="mt-4 text-gray-100 text-sm md:text-base leading-relaxed">
+          Kumpulan inovasi riset pemuliaan tanaman, teknologi benih, dan tips budidaya dari dosen serta sivitas Program Studi PTB.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-12 md:py-16">
+
+    <!-- Filter Kategori & Pencarian -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-10">
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button type="button" data-category="Semua"
+          class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-primary text-white shadow-sm transition cursor-pointer">
+          Semua
+        </button>
+        <button type="button" data-category="Pemuliaan"
+          class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition cursor-pointer">
+          Pemuliaan
+        </button>
+        <button type="button" data-category="Teknologi Benih"
+          class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition cursor-pointer">
+          Teknologi Benih
+        </button>
+        <button type="button" data-category="Budidaya"
+          class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition cursor-pointer">
+          Budidaya
+        </button>
+      </div>
+
+      <div class="relative w-full lg:w-80">
+        <i class="fa-solid fa-magnifying-glass text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm"></i>
+        <input id="search-input" type="search" placeholder="Cari judul atau penulis..."
+          class="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-200 bg-white text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition" />
+      </div>
+    </div>
+
+    <!-- Artikel Utama (Featured) -->
+    <section id="featured-section" class="mb-12">
+      <a href="artikel1.html"
+        class="group grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100">
+        <div class="lg:col-span-7 overflow-hidden bg-gray-200">
+          <img src="assets/mentimun.png" alt="Pemuliaan Mentimun"
+            class="w-full h-64 sm:h-80 lg:h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="lg:col-span-5 p-7 md:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-secondary text-primary">
+                Pemuliaan
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">
+                Terbaru
+              </span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 group-hover:text-primary transition leading-snug mb-4">
+              Pemuliaan Mentimun, Solusi Timun Lalap Hibrida yang Tahan Virus dan Bebas Pahit
+            </h2>
+            <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
+              Program pemuliaan mentimun modern mengembangkan varietas timun lalap hibrida yang tahan terhadap serangan virus dan bebas rasa pahit untuk meningkatkan produktivitas petani.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-4 pt-5 border-t border-gray-100">
+            <div class="flex items-center gap-3">
+              <img src="assets/penulis.png" alt="Arif Tirtana, S.P., M.Si."
+                class="w-10 h-10 rounded-full object-cover border border-gray-200" />
+              <div>
+                <p class="text-sm font-semibold text-gray-800">Arif Tirtana, S.P., M.Si.</p>
+                <p class="text-xs text-gray-500">25 September 2025</p>
+              </div>
+            </div>
+            <span class="text-primary font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap group-hover:translate-x-1 transition-transform">
+              Baca <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Header Daftar Artikel -->
+    <div class="flex items-center justify-between mb-6">
+      <h2 id="list-heading" class="text-xl md:text-2xl font-bold text-gray-900">Artikel Lainnya</h2>
+      <p id="result-count" class="text-sm text-gray-500">Menampilkan 3 artikel</p>
+    </div>
+
+    <!-- Grid Artikel -->
+    <section id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Artikel 1 (tampil di grid saat filter/pencarian aktif) -->
+      <article class="article-card hidden bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 flex flex-col"
+        data-category="Pemuliaan"
+        data-featured="true"
+        data-search="pemuliaan mentimun timun lalap hibrida tahan virus bebas pahit arif tirtana">
+        <a href="artikel1.html" class="block overflow-hidden aspect-[16/10] bg-gray-200">
+          <img src="assets/mentimun.png" alt="Pemuliaan Mentimun"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </a>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-secondary text-primary mb-3">
+            Pemuliaan
+          </span>
+          <h3 class="text-lg font-bold text-gray-900 leading-snug mb-2">
+            <a href="artikel1.html" class="hover:text-primary transition">
+              Pemuliaan Mentimun, Solusi Timun Lalap Hibrida yang Tahan Virus dan Bebas Pahit
+            </a>
+          </h3>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">
+            Program pemuliaan mentimun modern mengembangkan varietas timun lalap hibrida yang tahan terhadap serangan virus dan bebas rasa pahit.
+          </p>
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="assets/penulis.png" alt="Arif Tirtana, S.P., M.Si."
+                class="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-gray-800 truncate">Arif Tirtana, S.P., M.Si.</p>
+                <p class="text-xs text-gray-500">25 September 2025</p>
+              </div>
+            </div>
+            <a href="artikel1.html" class="text-primary text-xs font-semibold hover:underline shrink-0">
+              Baca →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Artikel 2 -->
+      <article class="article-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 flex flex-col"
+        data-category="Pemuliaan"
+        data-featured="false"
+        data-search="pemuliaan melon varietas unggul tahan virus rasa manis maksimal brix undang">
+        <a href="artikel2.html" class="block overflow-hidden aspect-[16/10] bg-gray-200">
+          <img src="assets/melon.png" alt="Pemuliaan Melon"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </a>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-secondary text-primary mb-3">
+            Pemuliaan
+          </span>
+          <h3 class="text-lg font-bold text-gray-900 leading-snug mb-2">
+            <a href="artikel2.html" class="hover:text-primary transition">
+              Pemuliaan Melon, Menciptakan Varietas Unggul Tahan Virus dengan Rasa Manis Maksimal
+            </a>
+          </h3>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">
+            Menggabungkan ketahanan alami terhadap virus dan kadar gula (brix) tinggi untuk menghasilkan buah melon berkualitas premium.
+          </p>
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="assets/penulis2.png" alt="Dr. Undang, S.P., M.Si."
+                class="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-gray-800 truncate">Dr. Undang, S.P., M.Si.</p>
+                <p class="text-xs text-gray-500">12 September 2025</p>
+              </div>
+            </div>
+            <a href="artikel2.html" class="text-primary text-xs font-semibold hover:underline shrink-0">
+              Baca →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Artikel 4 -->
+      <article class="article-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 flex flex-col"
+        data-category="Budidaya"
+        data-featured="false"
+        data-search="pertanian organik tips memulai kebun sayur organik di rumah henny rusmiyati">
+        <a href="artikel4.html" class="block overflow-hidden aspect-[16/10] bg-gray-200">
+          <img src="assets/artikel 4.png" alt="Pertanian Organik"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </a>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-3">
+            Budidaya
+          </span>
+          <h3 class="text-lg font-bold text-gray-900 leading-snug mb-2">
+            <a href="artikel4.html" class="hover:text-primary transition">
+              Pertanian Organik: Tips Memulai Kebun Sayur Organik di Rumah
+            </a>
+          </h3>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">
+            Panduan praktis berkebun sayur organik di lahan terbatas mulai dari media tanam subur, pupuk organik, hingga pestisida alami.
+          </p>
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="assets/penulis3.png" alt="Henny Rusmiyati, S.P., M.Si."
+                class="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-gray-800 truncate">Henny Rusmiyati, S.P., M.Si.</p>
+                <p class="text-xs text-gray-500">22 Juli 2025</p>
+              </div>
+            </div>
+            <a href="artikel4.html" class="text-primary text-xs font-semibold hover:underline shrink-0">
+              Baca →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Artikel 3 -->
+      <article class="article-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 flex flex-col"
+        data-category="Teknologi Benih"
+        data-featured="false"
+        data-search="inovasi benih padi mengenal varietas padi tahan hama wereng inpari ciherang henny rusmiyati">
+        <a href="artikel3.html" class="block overflow-hidden aspect-[16/10] bg-gray-200">
+          <img src="assets/padi.jpg" alt="Inovasi Benih Padi"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </a>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-3">
+            Teknologi Benih
+          </span>
+          <h3 class="text-lg font-bold text-gray-900 leading-snug mb-2">
+            <a href="artikel3.html" class="hover:text-primary transition">
+              Inovasi Benih Padi: Mengenal Varietas Padi Tahan Hama Wereng
+            </a>
+          </h3>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5 flex-1">
+            Mengenal varietas unggul seperti Inpari 33, Ciherang Sub 1, dan Inpari 42 Agritan GSR yang tangguh menghadapi serangan wereng.
+          </p>
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-gray-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="assets/penulis3.png" alt="Henny Rusmiyati, S.P., M.Si."
+                class="w-9 h-9 rounded-full object-cover border border-gray-200 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-gray-800 truncate">Henny Rusmiyati, S.P., M.Si.</p>
+                <p class="text-xs text-gray-500">12 Februari 2025</p>
+              </div>
+            </div>
+            <a href="artikel3.html" class="text-primary text-xs font-semibold hover:underline shrink-0">
+              Baca →
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- State Kosong -->
+    <div id="empty-state" class="hidden text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-gray-300 mt-6">
+      <i class="fa-regular fa-newspaper text-4xl text-gray-300 mb-4"></i>
+      <h3 class="text-lg font-bold text-gray-800 mb-1">Artikel tidak ditemukan</h3>
+      <p class="text-sm text-gray-500 mb-5">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+      <button id="reset-filter-btn" type="button"
+        class="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-green-800 transition cursor-pointer">
+        Tampilkan Semua Artikel
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative text-white overflow-hidden mt-12">
+    <div class="absolute top-0 left-0 w-full h-full -z-10"
+      style="background-image: url('footer1.png'); background-repeat: no-repeat; background-position: top center; background-size: cover;">
+    </div>
+    <div class="relative z-10 pt-32 pb-10">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets logo/logoputih.png" alt="PTB Logo" class="h-14" />
+          </div>
+          <p class="text-sm leading-relaxed">
+            Jl. Kumbang No.14, RT.02/RW.06, Babakan,<br />
+            Kecamatan Bogor Tengah, Kota Bogor,<br />
+            Jawa Barat 16128
+          </p>
+          <div class="flex gap-4 mt-5">
+            <a href="#" class="hover:opacity-70 transition" aria-label="Instagram"><i class="fa-brands fa-instagram text-xl"></i></a>
+            <a href="#" class="hover:opacity-70 transition" aria-label="Facebook"><i class="fa-brands fa-facebook text-xl"></i></a>
+            <a href="#" class="hover:opacity-70 transition" aria-label="YouTube"><i class="fa-brands fa-youtube text-xl"></i></a>
+            <a href="#" class="hover:opacity-70 transition" aria-label="TikTok"><i class="fa-brands fa-tiktok text-xl"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-5">Menu</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="landingpage.html" class="hover:text-purple-300">Beranda</a></li>
+            <li><a href="sejarahprodi.html" class="hover:text-purple-300">Profil</a></li>
+            <li><a href="artikel.html" class="hover:text-purple-300">Artikel</a></li>
+            <li><a href="alur pendaftaran.html" class="hover:text-purple-300">Pendaftaran</a></li>
+            <li><a href="kontak.html" class="hover:text-purple-300">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xl font-bold mb-5">Kontak</h4>
+          <p class="text-sm mb-3">+62 0000000000</p>
+          <p class="text-sm">ptb@apps.ipb.ac.id</p>
+        </div>
+      </div>
+
+      <div class="border-t border-white/30 mt-12 pt-4 text-center">
+        <p class="text-sm">© 2025 Pohon Toge Kelompok 4 B2</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Navbar Mobile & Filter Artikel -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      menuBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isHidden = mobileMenu.classList.toggle('translate-x-full');
+        menuBtn.textContent = isHidden ? '☰' : '✕';
+      });
+
+      document.body.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('translate-x-full')) {
+          mobileMenu.classList.add('translate-x-full');
+          menuBtn.textContent = '☰';
+        }
+      });
+
+      mobileMenu.addEventListener('click', (event) => {
+        event.stopPropagation();
+      });
+
+      // Filter & Pencarian Artikel
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const searchInput = document.getElementById('search-input');
+      const featuredSection = document.getElementById('featured-section');
+      const cards = document.querySelectorAll('.article-card');
+      const resultCount = document.getElementById('result-count');
+      const listHeading = document.getElementById('list-heading');
+      const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filter-btn');
+
+      let activeCategory = 'Semua';
+
+      function updateFilterButtons() {
+        filterBtns.forEach((btn) => {
+          const isActive = btn.dataset.category === activeCategory;
+          btn.classList.toggle('bg-primary', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('bg-white', !isActive);
+          btn.classList.toggle('text-gray-700', !isActive);
+          btn.classList.toggle('border', !isActive);
+          btn.classList.toggle('border-gray-200', !isActive);
+        });
+      }
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const isDefaultView = activeCategory === 'Semua' && query === '';
+
+        featuredSection.classList.toggle('hidden', !isDefaultView);
+        listHeading.textContent = isDefaultView ? 'Artikel Lainnya' : 'Hasil Artikel';
+
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const isFeatured = card.dataset.featured === 'true';
+          const matchesCategory = activeCategory === 'Semua' || card.dataset.category === activeCategory;
+          const matchesQuery = query === '' || card.dataset.search.includes(query);
+          const shouldShow = matchesCategory && matchesQuery && !(isDefaultView && isFeatured);
+
+          card.classList.toggle('hidden', !shouldShow);
+          if (shouldShow) visibleCount++;
+        });
+
+        resultCount.textContent = `Menampilkan ${visibleCount} artikel`;
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          updateFilterButtons();
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      resetBtn.addEventListener('click', () => {
+        activeCategory = 'Semua';
+        searchInput.value = '';
+        updateFilterButtons();
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>
